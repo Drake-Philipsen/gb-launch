@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Launching Roblox…</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+ body{background:#111;color:#eee;font-family:system-ui,sans-serif;display:flex;
+      flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;gap:16px}
+ a#go{background:#00a2ff;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:700}
+ small{color:#888}
+</style></head>
+<body>
+<div id="msg">Opening Roblox…</div>
+<a id="go" href="#">▶ Open server in Roblox</a>
+<small>Server full? Roblox will drop you into that server's queue automatically. Leave the queue screen open.</small>
+<script>
+ const q = new URLSearchParams(location.search);
+ const p = q.get('p') || q.get('placeId') || '12334109280';
+ const j = q.get('j') || q.get('gameInstanceId') || '';
+ const deep = 'roblox://experiences/start?placeId=' + p + (j ? '&gameInstanceId=' + j : '');
+ document.getElementById('go').href = deep;
+ // auto-attempt once; browsers may require the button instead
+ setTimeout(() => { location.href = deep; }, 150);
+</script></body></html>
